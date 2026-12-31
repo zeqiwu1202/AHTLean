@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these proofs, please cite the accompanying paper."
+type: software
+title: "Adaptive Hypothesis Testing in Lean"
+authors:
+  - family-names: Wu
+    given-names: Zeqi
+repository-code: "https://github.com/zeqiwu1202/AHTLean"
+version: "0.1.0"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Adaptive Hypothesis Testing for Nonparametric Quantile IV Models with Many Endogenous Regressors"
+  authors:
+    - family-names: Ai
+      given-names: Chunrong
+    - family-names: Chen
+      given-names: Xiaohong
+    - family-names: Wu
+      given-names: Zeqi
+  journal: "arXiv"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.48573"
+  doi: "10.48550/arXiv.2612.48573"

@@ -1,0 +1,18 @@
+# Restricted sieves for symmetry
+
+The entry point is `AHT.Applications.Symmetry.Applications`. Every lemma is in the namespace `AHT.Applications.Symmetry`. Appendix E uses zero-based tensor indices and each competitor's variables move as a block. The Lean construction uses a finite competitor type C, a finite group-label type G and a map g from C to G. A coordinate is either one of p own-good coordinates or a pair of a competitor and one of v within-good coordinates. A permitted relabeling preserves g.
+
+## Symmetrization and level rule
+
+* `Indices` defines the actual block action, its orbits and the BRS weight using degree two. `Functions` uses the continuous Gram–Schmidt columns, with the constant one as the leading representative. `factor_rep` verifies this choice. `oneGood_iff` relates nonzero indices to actual functional dependence on goods on the unit cube.
+* `Pairs` proves transitivity on unordered pairs inside a group by constructing two transpositions. The equal-block interaction has total weight 2t. `Aggregate` proves that a nonzero interaction index recovers both its pair and its common tensor block. Consequently the number of terms in a normalized sum is the number of unordered pairs times N_t. The cumulative count bound implies that the group has at least two competitors.
+* `normalized_sum`, `inner_sum` and `decomposition` prove the three normalization identities pointwise, using the number of **distinct** orbit indices. `Levels` implements both selection rules, including the ceiling as (L+1)/2 in natural arithmetic. `transition` and `exact_count` show precisely when an extra sum leaves the list and that its replacement consists of N_t distinct orbit functions.
+* `redundant`, `nested` and `invariant` prove that the omitted sums lie in the existing span, the spans are nested, and all their members obey the null. `level_disjoint` proves that distinct selected supports have no terms in common. `Orthogonal` transports the tensor orthonormality proof to this indexing, proves unit norm and orthogonality of every selected column in the reference cube law, and identifies the dimension of the pointwise span with the list count.
+
+## Choice and applications
+
+`Choice` gives one more step than admissibility of level 2. If p ≥ 1, the univariate columns of a single own-good coordinate supply at least L+1 distinct ordinary indices, since each index up to L has weight at most L. Thus the feasible levels are bounded above. `chosen_spec` and `highest` prove that the selected level is admissible and maximal. `restricted_mono` and `restricted_dimension` prove monotonicity and the stated maximum budget. The candidate argument J in these definitions denotes the supplied restricted budget J_R.
+
+`Simulation` uses two own-good coordinates, three coordinates per competitor, and one group. `Cereal` uses one own-good coordinate, two coordinates per competitor, and three groups with 2, 7 and 16 elements. The model includes all 40 controls and fixes their values under a relabeling. `Cereal.augmented_dimension` gives the list count plus 40 on this full product domain. Dimension here is the dimension of the function class. Neither this calculation nor reference-cube orthogonality imposes a rank condition on a finite sample or a particular observed distribution.
+
+For the cereal sensitivity analysis, `Cereal.reported_sizes` takes the orbit counts 22, 61, 226 and 798 at levels 2 through 5 as numerical inputs. It applies the level rule to the budgets $J_{\mathrm R}=103,206,412$ and derives levels 2, 3 and 4 and dimensions 62, 101 and 266 after adding the controls. The [dimension calculation](../AHT/Applications/Symmetry/Applications.lean#L128) uses the four counts as hypotheses.
